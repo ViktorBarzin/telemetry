@@ -3,16 +3,20 @@ name: CI
 # Committed on the Forgejo side; the GitHub repo is a one-way push mirror.
 # All builds and tests run here on GitHub-hosted runners.
 on:
-  push:
   pull_request:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label. Woodpecker's ci-route sets it (infra ci/route).
+        type: string
+        default: ubuntu-latest
 
 permissions:
   contents: read
 
 jobs:
   python:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     strategy:
       fail-fast: false
       matrix:
@@ -34,7 +38,7 @@ jobs:
       - run: ruff format --check .
 
   go:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: go
@@ -50,7 +54,7 @@ jobs:
       - run: go test -race ./...
 
   android:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: android

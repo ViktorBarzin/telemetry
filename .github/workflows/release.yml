@@ -14,15 +14,19 @@ name: Release
 # Two jobs, so the OIDC token is out of reach of the build and test
 # dependencies: build has no id-token; publish runs only the PyPI action.
 on:
-  push:
-    tags: ["python-v*"]
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label. Woodpecker's ci-route sets it (infra ci/route).
+        type: string
+        default: ubuntu-latest
 
 permissions:
   contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     defaults:
       run:
         working-directory: python
@@ -51,7 +55,7 @@ jobs:
 
   publish:
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ${{ inputs.runner || 'ubuntu-latest' }}
     environment:
       name: pypi
       url: https://pypi.org/p/viktorbarzin-telemetry

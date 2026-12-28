@@ -2,7 +2,7 @@
 
 Client libraries for the viktorbarzin.me telemetry standard, in Python, Go and
 Kotlin (Android). The TypeScript library is `@viktorbarzin/telemetry` in
-[app-kit](https://github.com/ViktorBarzin/app-kit).
+[app-stack](https://github.com/ViktorBarzin/app-stack).
 
 Each library sets up three things for an app:
 

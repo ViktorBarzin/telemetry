@@ -1,0 +1,11 @@
+# Which GitHub workflows a push to this repo starts. ci-route reads this
+# file at the pushed commit (infra docs/architecture/ci-cd.md, "ci-route";
+# format in infra ci/route/rules.py). Without it a push to the default
+# branch starts build.yml. Converted from .woodpecker/build.yml on 2026-12-28.
+workflows:
+  ci.yml:
+    branches: ['**']
+    tags: ['**']
+  release.yml:
+    branches: []
+    tags: [python-v*]
